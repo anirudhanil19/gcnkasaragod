@@ -2,7 +2,7 @@
 
 ## 1. Content Awaiting Authorised College Owner Approval
 
-1. **Principal incumbency & portrait:** Confirm `Prof. Sobha P. S.` is the current Principal and approve publication of `principal-portrait.jpg` and the edited message on `/about/`.
+1. **Principal incumbency & portrait:** Confirm `Prof. Manju S` is the current Principal and approve publication of `principal-portrait.jpg` and the edited message on `/about/`.
 2. **Office telephone & postal entrance:** Reconfirm `04998-290695` (noting the discrepancy in an older 2026 LBS prospectus listing), `gnckasaragod@gmail.com`, and the exact postal format / visitor entrance at Ukkinadka.
 3. **B.Sc. Nursing service & eligibility wording:** Confirm current cohort-specific eligibility and whether the legacy "one year of compulsory nursing service" statement applies to the upcoming cohort.
 4. **Pending gallery photos:** Review `carousel-3..5.jpg` and `gallery2/5/6/7/8` for consent, event dates, and privacy clearance before adding to `src/content/gallery/`.
