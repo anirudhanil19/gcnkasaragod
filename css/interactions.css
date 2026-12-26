@@ -19,10 +19,6 @@
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  ::view-transition-new(nav-active-tab) {
-    animation: tab-squash 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     @keyframes header-backdrop-in {
       from { opacity: 0; }
@@ -35,21 +31,6 @@
       animation-range: 0px 420px;
     }
   }
-}
-
-/* Toggle Squash-and-Stretch Animation for Tabs & Interactive Switches */
-@keyframes tab-squash {
-  0%   { transform: scale(1, 1); }
-  28%  { transform: scale(1.09, 0.86); }
-  64%  { transform: scale(0.96, 1.05); }
-  100% { transform: scale(1, 1); }
-}
-
-.site-menu a:active,
-.dropdown-trigger:active,
-.menu-button:active,
-.is-squashing {
-  animation: tab-squash var(--motion-reveal) var(--ease-smooth);
 }
 
 /* ==========================================================================
@@ -571,7 +552,6 @@
   .photo-dialog,
   .site-header::before,
   .site-menu,
-  .is-squashing,
   .task-link,
   .notice-item,
   .programme-panel,

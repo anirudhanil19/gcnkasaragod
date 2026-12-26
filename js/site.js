@@ -536,30 +536,7 @@
     updateHeroScroll();
   }
 
-  // 9. Toggle squash animation on tab switches, dropdowns, and filters
-  if (!prefersReduced) {
-    var triggerSquash = function (el) {
-      if (!el) return;
-      el.classList.remove('is-squashing');
-      void el.offsetWidth;
-      el.classList.add('is-squashing');
-      el.addEventListener('animationend', function () {
-        el.classList.remove('is-squashing');
-      }, { once: true });
-    };
-
-    document.addEventListener('click', function (e) {
-      var target = e.target instanceof Element
-        ? e.target.closest('.site-menu a, .dropdown-trigger, .menu-button, [data-filter-reset], [data-viewer-prev], [data-viewer-next]')
-        : null;
-      if (target) triggerSquash(target);
-    });
-
-    if (yearSelect) yearSelect.addEventListener('change', function () { triggerSquash(yearSelect); });
-    if (catSelect) catSelect.addEventListener('change', function () { triggerSquash(catSelect); });
-  }
-
-  // 10. Scroll-responsive fly-in fallback (60fps compositor WAAPI, bug-free leaf targets)
+  // 9. Scroll-responsive fly-in fallback (60fps compositor WAAPI, bug-free leaf targets)
   if (
     !prefersReduced &&
     !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
