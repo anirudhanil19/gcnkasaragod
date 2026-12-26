@@ -1,0 +1,16 @@
+/* Centralized Motion Design System Tokens */
+:root {
+  /* Duration tokens (tuned for smooth, perceptible 60fps motion) */
+  --motion-instant: 140ms;
+  --motion-fast: 240ms;
+  --motion-interaction: 300ms;
+  --motion-standard: 460ms;
+  --motion-reveal: 750ms;
+  --motion-emphasis: 900ms;
+
+  /* Easing tokens */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

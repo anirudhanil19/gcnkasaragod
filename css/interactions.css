@@ -1,0 +1,591 @@
+/* ==========================================================================
+   1. Fluent Scroll-Responsive Pill-to-Header Morph & View Transitions
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  .site-menu a[aria-current='page'] {
+    view-transition-name: nav-active-tab;
+  }
+
+  ::view-transition-group(nav-active-tab) {
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-new(nav-active-tab) {
+    animation: tab-squash 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes header-backdrop-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .home-page .site-header::before {
+      animation: header-backdrop-in auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 420px;
+    }
+  }
+}
+
+/* Toggle Squash-and-Stretch Animation for Tabs & Interactive Switches */
+@keyframes tab-squash {
+  0%   { transform: scale(1, 1); }
+  28%  { transform: scale(1.09, 0.86); }
+  64%  { transform: scale(0.96, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+
+.site-menu a:active,
+.dropdown-trigger:active,
+.menu-button:active,
+.is-squashing {
+  animation: tab-squash var(--motion-reveal) var(--ease-smooth);
+}
+
+/* ==========================================================================
+   2. Architectural Campus Reveal (04) & Seamless Asset Handoff (05)
+   ========================================================================== */
+.img-handoff {
+  background-color: var(--bg-mint);
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.motion-ready [data-skeleton] {
+  position: relative;
+  overflow: hidden;
+}
+
+.motion-ready [data-skeleton='loading']::before,
+.motion-ready [data-skeleton='handoff']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--bg-mint);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity var(--motion-standard) var(--ease-smooth);
+}
+
+.motion-ready [data-skeleton='loading']::after,
+.motion-ready [data-skeleton='handoff']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 80%
+  );
+  animation: skeleton-shimmer 1.35s var(--ease-smooth) infinite;
+  transition: opacity var(--motion-fast) var(--ease-exit);
+}
+
+.motion-ready [data-skeleton='handoff']::before,
+.motion-ready [data-skeleton='handoff']::after {
+  opacity: 0;
+}
+
+.motion-ready [data-skeleton='done']::before,
+.motion-ready [data-skeleton='done']::after,
+.motion-ready [data-skeleton='error']::before,
+.motion-ready [data-skeleton='error']::after {
+  display: none;
+  animation: none;
+}
+
+.motion-ready .img-handoff[data-handoff='pending'] {
+  opacity: 0;
+  transform: scale(1.035);
+}
+
+.motion-ready .img-handoff[data-handoff='ready'] {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--motion-reveal) var(--ease-smooth),
+    transform var(--motion-reveal) var(--ease-smooth);
+}
+
+.img-handoff[data-handoff='error'],
+[data-skeleton='error'] {
+  background-color: var(--bg-muted);
+  opacity: 1;
+}
+
+@keyframes hero-architectural-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: scale(1.04);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .motion-ready .hero__bg[data-hero-reveal='pending'] {
+    opacity: 0;
+  }
+
+  .motion-ready .hero__bg[data-hero-reveal='active'] {
+    opacity: 1;
+    animation: hero-architectural-reveal var(--motion-reveal) var(--ease-smooth) both;
+  }
+
+  .motion-ready .hero__bg[data-hero-reveal='done'] {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   3. Responsive Institutional CTA (06)
+   ========================================================================== */
+.btn {
+  transition:
+    background-color var(--motion-interaction) var(--ease-standard),
+    color var(--motion-interaction) var(--ease-standard),
+    border-color var(--motion-interaction) var(--ease-standard),
+    transform var(--motion-instant) var(--ease-standard);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn__arrow {
+  transition: transform var(--motion-interaction) var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn__arrow {
+    transform: translateX(3px);
+  }
+}
+
+.btn[aria-busy='true'] {
+  opacity: 0.85;
+  cursor: wait;
+}
+
+/* ==========================================================================
+   4. Editorial Underline (07)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .site-header.is-wide .site-menu > li > a:not([aria-current='page']),
+  .site-header.is-wide .dropdown-trigger,
+  .section-head a {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .site-header.is-wide .site-menu > li > a:not([aria-current='page'])::after,
+  .site-header.is-wide .dropdown-trigger::after,
+  .section-head a::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.5rem;
+    inset-block-end: 0.3rem;
+    block-size: 2px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--motion-interaction) var(--ease-enter);
+  }
+
+  .section-head a::after {
+    inset-inline: 0;
+    inset-block-end: 0.1em;
+  }
+
+  .site-header.is-wide .site-menu > li > a:not([aria-current='page']):hover::after,
+  .site-header.is-wide .site-menu > li > a:not([aria-current='page']):focus-visible::after,
+  .site-header.is-wide .dropdown-trigger:hover::after,
+  .site-header.is-wide .dropdown-trigger:focus-visible::after,
+  .section-head a:hover::after,
+  .section-head a:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   5. Coordinated Editorial Entrance (08) - Handled via Scroll-Responsive Fly-In
+   ========================================================================== */
+
+/* ==========================================================================
+   6. Guided Admission Pathway - Horizontal Desktop & Vertical Mobile (09)
+   ========================================================================== */
+.steps-timeline {
+  position: relative;
+}
+
+.steps-timeline .step-item {
+  position: relative;
+}
+
+@media (max-width: 53.9375rem) {
+  .steps-timeline .step-item::before {
+    z-index: 1;
+  }
+  .steps-timeline .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block: 2.25rem -1.5rem;
+    inset-inline-start: calc(1.125rem - 1px);
+    inline-size: 2px;
+    background-color: var(--brand-primary);
+    transform-origin: top center;
+  }
+}
+
+@media (min-width: 54rem) {
+  .steps-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    max-inline-size: none;
+  }
+
+  .steps-timeline::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 1.125rem;
+    inset-inline-start: 1.125rem;
+    inline-size: calc((100% - 4rem) * 2 / 3 + 4rem);
+    block-size: 2px;
+    background-color: var(--brand-primary);
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+
+  .motion-ready .steps-timeline:not(.is-drawn)::before {
+    transform: scaleX(0);
+  }
+
+  .motion-ready .steps-timeline.is-drawn::before {
+    transform: scaleX(1);
+    transition: transform var(--motion-emphasis) var(--ease-smooth);
+  }
+
+  .steps-timeline .step-item {
+    padding-inline-start: 0;
+    padding-block-start: 3.1rem;
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  .steps-timeline .step-item::before {
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--bg-surface);
+  }
+}
+
+/* ==========================================================================
+   7. Micro Elevation on Interactive Cards Only (11)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-card figure {
+    transition:
+      transform var(--motion-interaction) var(--ease-standard),
+      box-shadow var(--motion-interaction) var(--ease-standard),
+      border-color var(--motion-interaction) var(--ease-standard);
+  }
+
+  .gallery-card figure:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(17, 24, 24, 0.08);
+    border-color: var(--brand-primary);
+  }
+
+  .gallery-card img {
+    transition: transform var(--motion-standard) var(--ease-smooth);
+  }
+
+  .gallery-card figure:hover img {
+    transform: scale(1.045);
+  }
+
+  .campus-mosaic__media {
+    transition:
+      border-color var(--motion-interaction) var(--ease-standard),
+      box-shadow var(--motion-interaction) var(--ease-standard),
+      transform var(--motion-interaction) var(--ease-standard);
+  }
+
+  .campus-mosaic__media img {
+    transition: transform var(--motion-standard) var(--ease-smooth);
+  }
+
+  .campus-mosaic__media:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-primary);
+    box-shadow: 0 10px 24px rgba(17, 24, 24, 0.1);
+  }
+
+  .campus-mosaic__media:hover img {
+    transform: scale(1.045);
+  }
+}
+
+/* ==========================================================================
+   8. Fade-Through Text Swap (13) & Lightbox / Mobile Popover (14.A, 14.D)
+   ========================================================================== */
+[data-filter-status] {
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+
+[data-filter-status].is-swapping {
+  opacity: 0;
+}
+
+@supports (transition-behavior: allow-discrete) {
+  .site-header:not(.is-wide) .site-menu[popover] {
+    transition:
+      opacity var(--motion-standard) var(--ease-enter),
+      transform var(--motion-standard) var(--ease-enter),
+      display var(--motion-standard),
+      overlay var(--motion-standard);
+    transition-behavior: allow-discrete;
+  }
+
+  .site-header:not(.is-wide) .site-menu[popover]:not(:is(:popover-open, .\:popover-open)) {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  @starting-style {
+    .site-header:not(.is-wide) .site-menu[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  .photo-dialog[open] {
+    transition:
+      opacity var(--motion-interaction) var(--ease-enter),
+      transform var(--motion-interaction) var(--ease-enter);
+  }
+
+  @starting-style {
+    .photo-dialog[open] {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+}
+
+
+/* ==========================================================================
+   10. Fluent Scroll-Responsive Fly-In & Photo Settle (Bug-Free Leaf Targets)
+   ========================================================================== */
+@keyframes scroll-fly-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-fly-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 40px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-fly-right {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 40px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-img-settle {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  @keyframes scroll-fly-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.975);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+  @keyframes scroll-fly-left {
+    from {
+      opacity: 0;
+      transform: translate3d(-14px, 24px, 0) scale(0.975);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+  @keyframes scroll-fly-right {
+    from {
+      opacity: 0;
+      transform: translate3d(14px, 24px, 0) scale(0.975);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .home-page main > section:not(.hero) .task-link,
+    .home-page main > section:not(.hero) .section-head,
+    .home-page main > section:not(.hero) .notice-item,
+    .home-page main > section:not(.hero) .programme-panel,
+    .home-page main > section:not(.hero) .campus-story__text,
+    .home-page main > section:not(.hero) .campus-mosaic > figure,
+    .home-page main > section:not(.hero) .contact-strip,
+    .home-page .site-footer .footer-col,
+    .home-page .site-footer .footer-bottom {
+      animation: scroll-fly-in auto var(--ease-smooth) both;
+      animation-timeline: view(block);
+      animation-range: cover 24% cover 54%;
+    }
+
+    .home-page main > section:not(.hero) .task-link:nth-child(2) {
+      animation-range: cover 27% cover 57%;
+    }
+
+    .home-page main > section:not(.hero) .task-link:nth-child(3) {
+      animation-range: cover 30% cover 60%;
+    }
+
+    /* Contact strip sits just above the footer so complete it slightly earlier */
+    .home-page main > section:not(.hero) .contact-strip {
+      animation-range: cover 18% cover 46%;
+    }
+
+    /* Homepage footer completes before maxScroll so it never stays faded at the bottom */
+    .home-page .site-footer .footer-col:nth-child(1) {
+      animation-range: entry 10% entry 82%;
+    }
+
+    .home-page .site-footer .footer-col:nth-child(2) {
+      animation-range: entry 14% entry 86%;
+    }
+
+    .home-page .site-footer .footer-col:nth-child(3) {
+      animation-range: entry 18% entry 90%;
+    }
+
+    .home-page .site-footer .footer-bottom {
+      animation-range: entry 0% entry 75%;
+    }
+
+    /* Staggered diagonal wave for homepage campus mosaic near middle of screen */
+    .home-page main > section:not(.hero) .campus-mosaic > figure:nth-child(1) {
+      animation-name: scroll-fly-in;
+      animation-range: cover 22% cover 52%;
+    }
+
+    .home-page main > section:not(.hero) .campus-mosaic > figure:nth-child(2) {
+      animation-name: scroll-fly-left;
+      animation-range: cover 26% cover 56%;
+    }
+
+    .home-page main > section:not(.hero) .campus-mosaic > figure:nth-child(3) {
+      animation-name: scroll-fly-right;
+      animation-range: cover 30% cover 60%;
+    }
+
+    /* Subtle scroll image settle inside overflow-hidden frames */
+    .campus-mosaic__media img,
+    .gallery-trigger img,
+    .about-figure img,
+    .principal-block__photo img {
+      animation: scroll-img-settle auto var(--ease-smooth) both;
+      animation-timeline: view(block);
+      animation-range: cover 18% cover 58%;
+    }
+  }
+}
+
+/* ==========================================================================
+   9. Reduced Motion Override (16)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg,
+  [data-skeleton]::before,
+  [data-skeleton]::after,
+  .img-handoff,
+  .btn,
+  .task-link,
+  .gallery-card figure,
+  .gallery-card img,
+  .steps-timeline::before,
+  [data-reveal-item],
+  [data-filter-status],
+  .site-menu[popover],
+  .photo-dialog,
+  .site-header::before,
+  .site-menu,
+  .is-squashing,
+  .task-link,
+  .notice-item,
+  .programme-panel,
+  .campus-story__text,
+  .campus-mosaic > figure,
+  .contact-strip,
+  .footer-col,
+  .footer-bottom,
+  .step-item {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    scale: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

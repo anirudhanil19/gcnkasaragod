@@ -1,0 +1,101 @@
+/* Self-hosted WOFF2 fonts */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/source-serif-4-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/source-serif-4-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/source-serif-4-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/source-sans-3-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/source-sans-3-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/source-sans-3-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans Malayalam';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/noto-sans-malayalam-400.woff2') format('woff2');
+}
+
+:root {
+  /* Core palette */
+  --brand-primary: #0d7a72;
+  --brand-deep: #095c56;
+  --brand-accent: #0f766e;
+  --brand-accent-deep: #115e59;
+  --highlight: #9a5b13;
+  --highlight-deep: #7c480d;
+  --canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-muted: #f5f9f8;
+  --bg-mint: #e6f5f3;
+  --primary-tint: #e6f5f3;
+  --accent-tint: #e6f5f3;
+  --highlight-tint: #f4ecdc;
+  --ink-primary: #0b1c19;
+  --ink-secondary: #4a5d5a;
+  --border-divider: #d7e3e0;
+  --border-control: #b8cbc6;
+  --focus-ring: #0d7a72;
+  --scrollbar-thumb: #0d7a72;
+  --scrollbar-track: transparent;
+
+  /* Status tokens (paired with text labels) */
+  --status-warn-bg: #eee6db;
+  --status-warn-ink: #9a5b13;
+  --status-warn-border: #9a5b13;
+  --status-success: #1e6f50;
+  --status-success-bg: #e0e8e2;
+
+  /* Typography */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ml: 'Noto Sans Malayalam', 'Source Sans 3', sans-serif;
+
+  /* Scale & layout */
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-sm: 0.9375rem;
+  --text-xs: 0.875rem;
+  --text-h1: clamp(1.85rem, 1.45rem + 1.8vw, 2.75rem);
+  --text-h2: clamp(1.375rem, 1.18rem + 0.8vw, 1.875rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+
+  --container-max: 75rem;
+  --measure: 68ch;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --section-gap: clamp(2.5rem, 5vw, 4.5rem);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+}

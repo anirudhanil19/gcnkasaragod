@@ -1,0 +1,638 @@
+{
+ "format": "taste-look/1",
+ "kind": "site",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 2057,
+   "firstBytes": 481398,
+   "samples": 27,
+   "shape": {
+    "type": [
+     104,
+     400,
+     102,
+     -35
+    ],
+    "fill": [
+     15,
+     100,
+     96
+    ],
+    "menu": [
+     [
+      11,
+      1,
+      26,
+      5
+     ],
+     [
+      46,
+      2,
+      5,
+      5
+     ],
+     [
+      51,
+      2,
+      5,
+      5
+     ],
+     [
+      56,
+      2,
+      15,
+      5
+     ],
+     [
+      71,
+      2,
+      5,
+      5
+     ],
+     [
+      77,
+      2,
+      7,
+      5
+     ],
+     [
+      84,
+      2,
+      5,
+      5
+     ]
+    ],
+    "heading": [
+     8,
+     18,
+     84,
+     24
+    ],
+    "media": [
+     23,
+     26,
+     73,
+     60
+    ],
+    "action": [
+     8,
+     61,
+     17,
+     6
+    ],
+    "rhythm": [
+     83,
+     16,
+     73,
+     65,
+     29
+    ],
+    "tones": [
+     30,
+     29,
+     30,
+     29,
+     31,
+     32,
+     30,
+     27,
+     25,
+     19,
+     19,
+     29,
+     29,
+     28,
+     21,
+     16,
+     14,
+     26,
+     31,
+     31,
+     30,
+     29,
+     29,
+     31
+    ],
+    "accent": null
+   },
+   "controls": 36,
+   "findings": [
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#hero-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#home-programme-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "eyebrow": 1,
+    "serif": 5,
+    "triplet": 1
+   },
+   "inspectMs": 1663,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    688,
+    1377,
+    2057
+   ],
+   "elapsedMs": 2032
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 3805,
+   "firstBytes": 278999,
+   "samples": 20,
+   "shape": {
+    "type": [
+     40,
+     400,
+     108,
+     -25
+    ],
+    "fill": [
+     15,
+     100,
+     96
+    ],
+    "menu": [
+     [
+      4,
+      1,
+      63,
+      7
+     ],
+     [
+      71,
+      2,
+      25,
+      5
+     ]
+    ],
+    "heading": [
+     5,
+     18,
+     90,
+     15
+    ],
+    "media": [
+     5,
+     64,
+     90,
+     26
+    ],
+    "action": [
+     5,
+     49,
+     90,
+     6
+    ],
+    "rhythm": [
+     88,
+     42,
+     151,
+     88,
+     43
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#hero-heading",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#hero-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#home-programme-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "eyebrow": 1,
+    "serif": 5
+   },
+   "inspectMs": 1276,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    763,
+    1525,
+    2288,
+    3050,
+    3805
+   ],
+   "elapsedMs": 1651
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 2103,
+   "firstBytes": 481389,
+   "samples": 22,
+   "shape": {
+    "type": [
+     74,
+     400,
+     102,
+     -35
+    ],
+    "fill": [
+     15,
+     100,
+     96
+    ],
+    "menu": [
+     [
+      3,
+      2,
+      37,
+      6
+     ],
+     [
+      87,
+      2,
+      10,
+      6
+     ]
+    ],
+    "heading": [
+     3,
+     19,
+     94,
+     20
+    ],
+    "media": [
+     20,
+     29,
+     80,
+     71
+    ],
+    "action": [
+     3,
+     60,
+     24,
+     7
+    ],
+    "rhythm": [
+     93,
+     19,
+     85,
+     63,
+     37
+    ]
+   },
+   "controls": 31,
+   "findings": [
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#hero-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#home-programme-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    }
+   ],
+   "counts": {
+    "eyebrow": 1,
+    "serif": 5
+   },
+   "inspectMs": 1281,
+   "image": "1024x768.jpg",
+   "elapsedMs": 1334
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 3256,
+   "firstBytes": 258301,
+   "samples": 21,
+   "shape": {
+    "type": [
+     59,
+     400,
+     108,
+     -35
+    ],
+    "fill": [
+     15,
+     100,
+     96
+    ],
+    "menu": [
+     [
+      3,
+      1,
+      46,
+      4
+     ],
+     [
+      84,
+      1,
+      13,
+      4
+     ]
+    ],
+    "heading": [
+     3,
+     14,
+     94,
+     12
+    ],
+    "media": [
+     3,
+     44,
+     94,
+     44
+    ],
+    "action": [
+     3,
+     37,
+     32,
+     5
+    ],
+    "rhythm": [
+     87,
+     26,
+     102,
+     93,
+     25
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#hero-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#home-programme-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "eyebrow": 1,
+    "serif": 5,
+    "triplet": 1
+   },
+   "inspectMs": 1278,
+   "image": "768x1024.jpg",
+   "elapsedMs": 1310
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 4125,
+   "firstBytes": 278999,
+   "samples": 62,
+   "shape": {
+    "type": [
+     40,
+     400,
+     108,
+     -25
+    ],
+    "fill": [
+     15,
+     100,
+     96
+    ],
+    "menu": [
+     [
+      5,
+      1,
+      54,
+      9
+     ],
+     [
+      64,
+      3,
+      31,
+      6
+     ]
+    ],
+    "heading": [
+     5,
+     21,
+     90,
+     24
+    ],
+    "media": [
+     5,
+     81,
+     90,
+     25
+    ],
+    "action": [
+     5,
+     63,
+     90,
+     8
+    ],
+    "rhythm": [
+     104,
+     50,
+     191,
+     103,
+     54
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#hero-heading",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#hero-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#home-programme-heading",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "reflow",
+     "where": "section 3, a near 4182px",
+     "what": "With 32px default type, page extends by 160px. Open reflow-32.jpg. Wrap the group before shrinking text."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "eyebrow": 1,
+    "serif": 5,
+    "reflow": 1
+   },
+   "inspectMs": 222,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 160,
+     "across": {
+      "where": "section 3, a near 4182px",
+      "y": 4182
+     },
+     "image": "reflow-32.jpg"
+    }
+   ],
+   "elapsedMs": 509
+  }
+ ],
+ "readyMs": 771,
+ "sampledMs": 7609,
+ "elapsedMs": 8641,
+ "overview": "overview.jpg"
+}

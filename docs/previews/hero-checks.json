@@ -1,0 +1,190 @@
+[
+  {
+    "scenario": "fast",
+    "states": [
+      "ready"
+    ],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": true,
+    "fallback": false,
+    "ratio": 1.900943396226415,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  },
+  {
+    "scenario": "settle",
+    "states": [
+      "ready"
+    ],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": true,
+    "fallback": false,
+    "ratio": 1.900943396226415,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  },
+  {
+    "scenario": "slow",
+    "states": [
+      "handoff"
+    ],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": true,
+    "fallback": false,
+    "ratio": 1.900943396226415,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  },
+  {
+    "scenario": "cached",
+    "states": [
+      "ready"
+    ],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": true,
+    "fallback": false,
+    "ratio": 1.900943396226415,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  },
+  {
+    "scenario": "failed",
+    "states": [
+      "failed"
+    ],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": false,
+    "fallback": true,
+    "ratio": 1.900943396226415,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  },
+  {
+    "scenario": "reduced",
+    "states": [],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": true,
+    "fallback": false,
+    "ratio": 1.900943396226415,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  },
+  {
+    "scenario": "mobile-slow",
+    "states": [
+      "handoff"
+    ],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": true,
+    "fallback": false,
+    "ratio": 1.5981735159817352,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  },
+  {
+    "scenario": "no-js",
+    "states": [],
+    "cls": 0,
+    "shiftSources": [],
+    "overflow": false,
+    "image": true,
+    "fallback": false,
+    "ratio": 1.900943396226415,
+    "links": [
+      {
+        "href": "/admissions/",
+        "height": 54
+      },
+      {
+        "href": "/academics/bsc-nursing/",
+        "height": 44
+      }
+    ],
+    "activeAnimations": 0,
+    "h1": "Government College\nof Nursing, Kasaragod"
+  }
+]
