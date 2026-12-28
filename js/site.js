@@ -130,6 +130,18 @@
       }
     }
 
+    menu.addEventListener('click', function (e) {
+      if (
+        !header.classList.contains('is-wide') &&
+        e.target instanceof Element &&
+        e.target.closest('a[href]') &&
+        menu.matches(':popover-open') &&
+        typeof menu.hidePopover === 'function'
+      ) {
+        menu.hidePopover();
+      }
+    });
+
     var ro = new ResizeObserver(syncLayout);
     ro.observe(header);
     ro.observe(menu);
@@ -436,6 +448,8 @@
       return {
         src: img ? img.currentSrc || img.src : '',
         alt: img ? img.alt : '',
+        width: img ? Number(img.getAttribute('width')) || 1040 : 1040,
+        height: img ? Number(img.getAttribute('height')) || 780 : 780,
         title: strong ? strong.textContent.trim() : 'Campus photograph',
         caption: p ? p.textContent.trim() : '',
       };
@@ -447,6 +461,8 @@
       var item = galleryData[activeIndex];
       imgEl.src = item.src;
       imgEl.alt = item.alt;
+      imgEl.width = item.width;
+      imgEl.height = item.height;
       titleEl.textContent = item.title;
       captionEl.textContent = item.caption;
       countEl.textContent = 'Photo ' + (activeIndex + 1) + ' of ' + galleryData.length;
@@ -462,6 +478,16 @@
     prevBtn.addEventListener('click', function () { showPhoto(activeIndex - 1); });
     nextBtn.addEventListener('click', function () { showPhoto(activeIndex + 1); });
 
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showPhoto(activeIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showPhoto(activeIndex + 1);
+      }
+    });
+
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       var pressedOutside = false;
       var isOutside = function (e) {
@@ -475,37 +501,104 @@
     }
   }
 
-  // 7. On-demand map loader with contextual loading state (/contact/)
+  // 7. On-demand map loader with contextual loading state, timeout, and retry (/contact/)
   var mapContainer = document.querySelector('[data-map-container]');
   var loadMapBtn = document.querySelector('[data-load-map]');
+  var mapStatus = document.querySelector('[data-map-status]');
   if (mapContainer && loadMapBtn) {
+    var activeMapTimeout = null;
     loadMapBtn.addEventListener('click', function () {
       if (loadMapBtn.getAttribute('aria-busy') === 'true') return;
       loadMapBtn.setAttribute('aria-busy', 'true');
+      loadMapBtn.disabled = true;
       loadMapBtn.textContent = 'Loading map...';
+      if (mapStatus) mapStatus.textContent = 'Loading interactive OpenStreetMap preview...';
+
+      var existingFrame = mapContainer.querySelector('iframe.map-frame');
+      if (existingFrame) existingFrame.remove();
 
       var iframe = document.createElement('iframe');
+      iframe.className = 'map-frame';
       iframe.title = 'Map of Ukkinadka, Kasaragod campus area';
       iframe.src = 'https://www.openstreetmap.org/export/embed.html?bbox=75.04%2C12.60%2C75.12%2C12.66&layer=mapnik';
       iframe.width = '100%';
       iframe.height = '300';
-      iframe.style.border = '1px solid #dfe1e2';
-      iframe.style.borderRadius = '0.25rem';
       iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+
+      var settled = false;
+      var handleFailure = function (msg) {
+        if (settled) return;
+        settled = true;
+        if (activeMapTimeout) clearTimeout(activeMapTimeout);
+        loadMapBtn.removeAttribute('aria-busy');
+        loadMapBtn.disabled = false;
+        loadMapBtn.hidden = false;
+        loadMapBtn.textContent = 'Retry loading map';
+        if (mapStatus) mapStatus.textContent = msg;
+        iframe.remove();
+      };
+
+      activeMapTimeout = setTimeout(function () {
+        handleFailure('The map took too long to load. You can retry or use the Google Maps directions link.');
+      }, 12000);
 
       iframe.addEventListener('load', function () {
+        if (settled) return;
+        settled = true;
+        if (activeMapTimeout) clearTimeout(activeMapTimeout);
         loadMapBtn.removeAttribute('aria-busy');
+        loadMapBtn.disabled = false;
         loadMapBtn.hidden = true;
+        if (mapStatus) mapStatus.textContent = 'Interactive campus map loaded.';
       }, { once: true });
 
       iframe.addEventListener('error', function () {
-        loadMapBtn.removeAttribute('aria-busy');
-        loadMapBtn.textContent = 'Retry loading map';
+        handleFailure('Could not load the interactive map. Please check your connection or use Google Maps.');
       }, { once: true });
 
       mapContainer.appendChild(iframe);
     });
   }
+
+  // 7b. Copy email button with accessible inline status feedback (/contact/)
+  var copyEmailBtn = document.querySelector('[data-copy-email]');
+  var copyStatus = document.querySelector('[data-copy-status]');
+  if (copyEmailBtn && copyStatus) {
+    var copyTimer = null;
+    var showCopyStatus = function (msg, isError) {
+      if (copyTimer) clearTimeout(copyTimer);
+      copyStatus.textContent = msg;
+      copyStatus.setAttribute('data-state', isError ? 'error' : 'success');
+      copyStatus.hidden = false;
+      copyTimer = setTimeout(function () {
+        copyStatus.hidden = true;
+      }, 4500);
+    };
+
+    copyEmailBtn.addEventListener('click', function () {
+      var email = copyEmailBtn.getAttribute('data-copy-email') || '';
+      if (!email) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(email).then(
+          function () {
+            showCopyStatus('Email address copied: ' + email, false);
+          },
+          function () {
+            showCopyStatus('Could not copy automatically. Email: ' + email, true);
+          }
+        );
+      } else {
+        showCopyStatus('Copy not supported here. Email: ' + email, true);
+      }
+    });
+  }
+
+  // 7c. Keep copyright year current (progressive enhancement over static 2026)
+  var currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('[data-current-year]').forEach(function (el) {
+    el.textContent = currentYear;
+  });
 
   // 8. Scroll-driven hero shrink fallback for browsers without animation-timeline: scroll()
   var heroFrame = document.querySelector('.hero__frame');

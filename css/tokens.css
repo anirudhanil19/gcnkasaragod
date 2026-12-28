@@ -74,8 +74,8 @@
 
   /* Status tokens (paired with text labels) */
   --status-warn-bg: #eee6db;
-  --status-warn-ink: #9a5b13;
-  --status-warn-border: #9a5b13;
+  --status-warn-ink: #7c480d;
+  --status-warn-border: #7c480d;
   --status-success: #1e6f50;
   --status-success-bg: #e0e8e2;
 
