@@ -1433,3 +1433,9 @@ dialog::backdrop {
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
   color: var(--brand-deep);
 }
+
+.principal-signature {
+  margin-block: 1.5rem 0;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border-divider);
+}
